@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login — ArtbyAnchal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    .login-container { max-width: 400px; margin: 50px auto; padding: 20px; border: 1px solid #ddd; border-radius: 8px; text-align: center; }
+    .login-container img.logo { width: 120px; margin-bottom: 20px; }
+    .login-container input { width: 100%; padding: 10px; margin: 10px 0; border-radius: 4px; border: 1px solid #ccc; }
+    .login-container button { width: 100%; padding: 10px; background: #0b3d91; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+    .login-container button:hover { background: #092c6a; }
+    .flash-wrap { margin-bottom: 15px; }
+    .flash { padding: 10px; border-radius: 4px; margin-bottom: 5px; }
+    .flash.success { background: #d4edda; color: #155724; }
+    .flash.error { background: #f8d7da; color: #721c24; }
+    .form-links { margin-top: 10px; }
+    .form-links a { color: #0b3d91; text-decoration: none; }
+    .form-links a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="nav">
+    <div class="brand">
+      <a href="{{ url_for('index') }}">
+        <img class="logo" src="{{ url_for('static', filename='images/logo.jpg') }}" alt="logo" />
+      </a>
+    </div>
+    <nav class="nav-links">
+      {% if session.get('user') %}
+        <span>Hi, {{ session['user'] }}</span>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Login</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main>
+    <div class="section">
+      <!-- Flash messages -->
+      <div class="flash-wrap">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+      </div>
+
+      <!-- Login Form -->
+      <div class="login-container">
+        <img src="{{ url_for('static', filename='images/logo.jpg') }}" class="logo" alt="Logo">
+        <h2>User Login</h2>
+
+        <form method="POST" action="{{ url_for('login') }}">
+          <input type="text" name="name" placeholder="Enter your name" required>
+          <input type="text" name="mobile" placeholder="Enter your mobile number" required>
+          <button type="submit">Login</button>
+        </form>
+
+        <p class="muted">Your info will be saved securely.</p>
+
+        {% if session.get('is_admin') %}
+          <p style="color: green; font-weight: bold;">Logged in as admin — you can access the Admin Panel.</p>
+        {% endif %}
+
+        <div class="form-links">
+          <a href="{{ url_for('index') }}">← Back to Home</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    © {{ current_year or "" }} — ArtbyAnchal
+  </footer>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ArtbyAnchal — Digital Art Showcase</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    /* Quick admin table styling */
+    table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+    th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+    th { background: #eee; }
+    .flash { padding: 10px; margin-bottom: 10px; border-radius: 4px; }
+    .flash.success { background: #d4edda; color: #155724; }
+    .flash.error { background: #f8d7da; color: #721c24; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="nav">
+    <div class="brand">
+      <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Art by Anchal Logo" class="logo">
+    </div>
+    <div class="order-note">
+      Please Confirm your Order on Whatsapp – 7710942127.
+    </div>
+    <div class="nav-links">
+      <a href="#hero">Home</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      {% if session.get('user') %}
+        <span class="welcome">Hi, {{ session['user'] }}!</span>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Login</a>
+      {% endif %}
+      {% if is_admin %}
+        <a href="#admin">Admin Panel</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="hero" class="hero">
+    <div class="hero-inner">
+      <h1 class="site-title">ArtbyAnchal</h1>
+      <p class="tag">• Frames • Polaroids • Magazines</p>
+      <p class="tagline">Turning your memories into timeless art.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#contact">Contact</a>
+        <a class="btn btn-outline" href="https://www.instagram.com/artbyanchal12_" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="section gallery">
+    <h2 class="section-title">Gallery</h2>
+    <div class="gallery-grid">
+      <img src="{{ url_for('static', filename='images/CollageFrame.jpg') }}" alt="Collage Frame">
+      <img src="{{ url_for('static', filename='images/Frame.jpg') }}" alt="Frame">
+      <img src="{{ url_for('static', filename='images/PhotoboothStrip.jpg') }}" alt="Photobooth Strip">
+      <img src="{{ url_for('static', filename='images/Poloroids.jpg') }}" alt="Polaroid">
+      <img src="{{ url_for('static', filename='images/Frame3.jpg') }}" alt="Frame3">
+      <img src="{{ url_for('static', filename='images/Poloroids2.jpg') }}" alt="Polaroid2">
+      <img src="{{ url_for('static', filename='images/Frame1.jpg') }}" alt="Frame1">
+      <img src="{{ url_for('static', filename='images/Magazine2.jpg') }}" alt="Magazine2">
+      <img src="{{ url_for('static', filename='images/Frame2.jpg') }}" alt="Frame 2">
+      <img src="{{ url_for('static', filename='images/RingAlbum.jpg') }}" alt="RingAlbum">
+      <img src="{{ url_for('static', filename='images/Magazine.jpg') }}" alt="Magazine">
+      <img src="{{ url_for('static', filename='images/Frame4.jpg') }}" alt="Frame4">
+    </div>
+  </section>
+
+  <!-- Information Section -->
+  <section id="Information" class="Information section">
+    <h2 class="section-title">Information</h2>
+    <ul class="info-list">
+      <li><strong>Payment Terms:</strong> COD is not available. Payment must be made through online mode.</li>
+      <li><strong>Delivery Timeline:</strong>
+        <ul>
+          <li>Frames: 2–3 working days (+7 days shipping)</li>
+          <li>Magazines: 7–8 working days (+7 days shipping)</li>
+        </ul>
+      </li>
+      <li><strong>Order Placement:</strong> Send a screenshot of the product to our WhatsApp: <a href="tel:7710942127">7710942127</a>.</li>
+      <li><strong>Damage Claims:</strong> An unboxing video is required to process any damage claims.</li>
+    </ul>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section about">
+    <h2 class="section-title">About</h2>
+    <p class="lead">
+      Hi — I'm Anchal, art is more than colors on a canvas—it’s a story, a feeling, a moment frozen in time. Founded with a passion for creativity and a love for detail, we transform imagination into stunning digital and traditional artworks that speak to the soul.
+      Our mission is to make art personal, accessible, and inspiring. Each piece is crafted with intention, blending modern aesthetics with timeless elegance. Whether it’s a commissioned portrait, a digital illustration, or a visual story, ArtbyAnchal brings your ideas to life with precision, heart, and a touch of magic.
+    </p>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section contact">
+    <h2 class="section-title">Contact</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-wrap">
+        {% for category, msg in messages %}
+          <div class="flash {{ category }}">{{ msg }}</div>
+        {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('contact') }}" method="post" class="contact-form">
+      <label>Name
+        <input name="name" required/>
+      </label>
+      <label>Email
+        <input name="email" type="email" required/>
+      </label>
+      <label>Message
+        <textarea name="message" rows="5" required></textarea>
+      </label>
+      <div class="form-actions">
+        <button class="btn" type="submit">Send Message</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Admin Panel Section -->
+  {% if is_admin %}
+  <section id="admin" class="section admin">
+    <h2>Admin Panel</h2>
+
+    <h3>Messages</h3>
+    {% if messages %}
+    <table>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Message</th>
+        <th>Time</th>
+      </tr>
+      {% for msg in messages %}
+      <tr>
+        <td>{{ msg.name }}</td>
+        <td>{{ msg.email }}</td>
+        <td>{{ msg.message }}</td>
+        <td>{{ msg.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}
+      <p>No messages yet.</p>
+    {% endif %}
+
+    <h3>Login Entries</h3>
+    {% if logins %}
+    <table>
+      <tr>
+        <th>Name</th>
+        <th>Mobile</th>
+        <th>Time</th>
+      </tr>
+      {% for entry in logins %}
+      <tr>
+        <td>{{ entry.name }}</td>
+        <td>{{ entry.mobile }}</td>
+        <td>{{ entry.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}
+      <p>No login entries yet.</p>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div>© ArtbyAnchal — All Rights Reserved</div>
+    <div class="footer-links">
+      <a href="#hero">Top</a> · <a href="https://www.instagram.com/artbyanchal12_" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

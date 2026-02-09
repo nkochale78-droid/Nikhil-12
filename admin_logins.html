@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login Entries — Admin</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background-color: #f3f4f6; }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="nav">
+    <div class="brand">
+      <a href="{{ url_for('index') }}">
+        <img class="logo" src="{{ url_for('static', filename='images/logo.jpg') }}" alt="logo" />
+      </a>
+    </div>
+    <nav class="nav-links">
+      <a href="{{ url_for('index') }}">Home</a>
+      <a href="{{ url_for('admin') }}">Messages</a>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="section">
+      <!-- Flash messages -->
+      <div class="flash-wrap">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+      </div>
+
+      <h2>Login Entries</h2>
+      <table>
+          <tr>
+              <th>Name</th>
+              <th>Mobile</th>
+              <th>Time</th>
+          </tr>
+          {% for entry in logins %}
+          <tr>
+              <td>{{ entry.name }}</td>
+              <td>{{ entry.mobile }}</td>
+              <td>{{ entry.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+          </tr>
+          {% endfor %}
+      </table>
+    </div>
+  </main>
+
+  <footer class="footer">
+    © {{ current_year or "" }} — Admin Panel
+  </footer>
+</body>
+</html>
